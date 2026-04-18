@@ -1,0 +1,41 @@
+# ==================== 简历相关（不推送）====================
+简历*.docx
+简历模板*.docx
+create_resume*.py
+create_resume*.js
+unpacked_resume/
+~$*.docx
+
+# ==================== 简历相关（不推送）====================
+logs/
+*.log
+*.log.gz
+
+# ==================== 编译输出 ====================
+backend/target/
+backend/*.class
+backend/*.jar
+
+# ==================== 前端依赖 ====================
+frontend/node_modules/
+frontend/dist/
+frontend/.nuxt/
+frontend/.output/
+
+# ==================== IDE ====================
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# ==================== 系统文件 ====================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ==================== 敏感配置 ====================
+*.env.local
+*.env.production

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.knowledge.mapper.ConversationMapper">
+
+    <!-- 分页查询用户会话 -->
+    <select id="selectConversationPage" resultType="com.enterprise.knowledge.entity.Conversation">
+        SELECT id, title, user_id, create_time, update_time
+        FROM kb_conversation
+        WHERE deleted = 0 AND user_id = #{userId}
+        ORDER BY update_time DESC
+    </select>
+
+</mapper>

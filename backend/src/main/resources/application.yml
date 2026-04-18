@@ -1,0 +1,142 @@
+# ================================================
+# 企业知识库问答系统 - application.yml
+# ================================================
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,application/javascript,application/json
+    min-response-size: 1024
+
+spring:
+  application:
+    name: knowledge-base-qa
+  
+  # MySQL 数据库配置（本地开发）
+  datasource:
+    url: jdbc:mysql://localhost:3306/knowledge_base?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+  
+  # Redis 配置（本地开发，无密码）
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.enterprise.knowledge.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT 配置
+jwt:
+  secret: your-256-bit-secret-key-change-in-production-enterprise-knowledge-base-2024
+  expiration: 86400000
+  header: Authorization
+  prefix: Bearer
+
+# AI 模型提供商配置
+ai:
+  default-provider: siliconflow
+  providers:
+    siliconflow:
+      enabled: true
+      base-url: https://api.siliconflow.cn/v1
+      api-key: sk-jdjlrzkttaoeexglzdqbpobdcfptleugmjoexorweguklrjt
+      model: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+    chatglm:
+      enabled: false
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      api-key: ${CHATGLM_API_KEY:}
+      model: glm-4
+    openai:
+      enabled: false
+      base-url: https://api.openai.com/v1
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-3.5-turbo
+    deepseek:
+      enabled: false
+      base-url: https://api.deepseek.com/v1
+      api-key: ${DEEPSEEK_API_KEY:}
+      model: deepseek-chat
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when_authorized
+  health:
+    redis:
+      enabled: true
+    db:
+      enabled: true
+
+# Swagger 配置
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# 日志配置
+logging:
+  level:
+    root: INFO
+    com.enterprise.knowledge: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ./logs/application.log
+    max-size: 100MB
+    max-history: 30
+
+# 文件存储路径
+file:
+  upload:
+    path: ./uploads
+    allowed-extensions:
+      - pdf
+      - md

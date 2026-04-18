@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.enterprise.knowledge.mapper.DocumentMapper">
+
+    <!-- 分页查询用户文档 -->
+    <select id="selectDocumentPage" resultType="com.enterprise.knowledge.entity.Document">
+        SELECT id, title, file_name, file_path, file_size, file_type, 
+               status, create_time, update_time
+        FROM kb_document
+        WHERE deleted = 0 AND user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 全文搜索文档（搜索所有已处理/处理中的文档，不限制用户） -->
+    <select id="searchDocuments" resultType="com.enterprise.knowledge.entity.Document">
+        SELECT id, title, file_name, content, summary, user_id, create_time
+        FROM kb_document
+        WHERE deleted = 0 
+          AND (status = 0 OR status = 1)
+          AND (
+              title LIKE CONCAT('%', #{keyword}, '%')
+              OR content LIKE CONCAT('%', #{keyword}, '%')
+              OR summary LIKE CONCAT('%', #{keyword}, '%')
+          )
+        ORDER BY create_time DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>
